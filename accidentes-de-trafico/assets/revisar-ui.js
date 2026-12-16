@@ -584,6 +584,21 @@
     } finally { clearTimeout(total); clearInterval(vig); }
   }
 
+  /** Espera (hasta ~4 min) a que acabe la lectura que ya esta en marcha para este caso. Devuelve {lectura} o null si acabo sin ella. */
+  async function esperarLecturaEnCurso() {
+    for (var i = 0; i < 48; i++) {
+      await esperar(5000);
+      try {
+        var r = await api('/api/estado?caso=' + encodeURIComponent(S.caso) + '&clave=' + encodeURIComponent(S.clave));
+        if (!r.ok) continue;
+        var d = await r.json();
+        if (d.lectura) return { lectura: d.lectura, simulada: false };
+        if (!d.leyendo) return null;
+      } catch (e) { /* sin red: se vuelve a mirar */ }
+    }
+    return null;
+  }
+
   async function leer() {
     if (S.ocupado) return;
     S.ocupado = true; S.lecturaFallida = false; S.lecturaLista = false; S.avisoAtras = false;
@@ -610,7 +625,11 @@
         catch (e) {
           intento++;
           if (e.codigo === 'turnstile' && intento <= 2) { S.verificado = false; await asegurarSesion(); continue; }
-          if (e.codigo === 'leyendo' && intento <= 3) { await esperar(2500); continue; }
+          if (e.codigo === 'leyendo' && intento <= 3) {   // 16-dic: ya hay una lectura en marcha (recarga, atras): se espera su resultado, no se pide otra
+            var enCurso = await esperarLecturaEnCurso();
+            if (enCurso) { fin = enCurso; break; }
+            continue;
+          }
           if (e.codigo === 'fotos_no_subidas') {
             ((e.datos && e.datos.indices) || []).forEach(function (i) { if (S.ficheros[i]) S.ficheros[i].estado = 'perdida'; });
             S.ocupado = false; pintarLista(); paso('inicio', { reemplazar: true });
