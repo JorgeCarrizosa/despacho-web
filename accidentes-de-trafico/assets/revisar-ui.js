@@ -224,8 +224,8 @@
   function pintarAbogado() {
     var a = S.abogado;
     var linea = $('#rv-abogado-linea');
-    if (!a) { linea.textContent = 'Un abogado de Carrizosa y Almazor revisará su caso y le llamará.'; return; }
-    linea.textContent = a.nombre + ' revisará su caso y le llamará.';
+    if (!a) { linea.textContent = 'Un abogado de Carrizosa y Almazor revisará su caso y hablará con usted.'; return; }
+    linea.textContent = a.nombre + ' revisará su caso y hablará con usted.';
     var foto = $('#rv-foto'), hueco = $('#rv-foto-hueco'), web = $('#rv-foto-webp');
     foto.alt = a.nombre;
     foto.onload = function () { foto.hidden = false; hueco.hidden = true; };
@@ -655,7 +655,7 @@
     mostrar($('#rv-espera'), false); mostrar($('#rv-espera-nota'), false);
     var causa = (e && (e.codigo === 'red' || e.codigo === 'tiempo' || e.codigo === 'lectura_fallida' || e.codigo === 'fotos')) ? '' : (e && e.mensaje ? ' ' + e.mensaje : '');
     $('#rv-h-espera').textContent = 'No hemos podido leer sus papeles ahora';
-    var nota = e && e.codigo === 'fotos' ? e.mensaje : 'Lo leerá ' + nombreCorto() + ' a mano y le llamará.' + causa;
+    var nota = e && e.codigo === 'fotos' ? e.mensaje : 'Lo leerá ' + nombreCorto() + ' a mano y hablará con usted.' + causa;
     aviso('rv-error-espera', nota);
     if (e && e.codigo === 'fotos') { var v = h('button', { type: 'button', class: 'rv-boton', text: 'Volver a mis documentos', onclick: function () { paso('inicio'); } }); vaciar($('#rv-espera-volver')).appendChild(v); }
     construirLlamada('espera', true);
