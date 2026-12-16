@@ -381,7 +381,7 @@ nav .brand-name small{font-size:0.355em;letter-spacing:0.62em;text-indent:0.62em
 
         <section id="s2">
           <h2><span class="num">II.</span>Datos que recogemos y de dónde proceden</h2>
-          <p>Recogemos datos a través de <strong>tres canales</strong> claramente diferenciados. Solo recogemos los datos estrictamente necesarios para la finalidad de cada canal (principio de minimización, art. 5.1.c RGPD).</p>
+          <p>Recogemos datos a través de <strong>cuatro canales</strong> claramente diferenciados. Solo recogemos los datos estrictamente necesarios para la finalidad de cada canal (principio de minimización, art. 5.1.c RGPD).</p>
 
           <h3>1. Formulario de contacto de la web</h3>
           <p>Cuando rellena el formulario de contacto se recogen:</p>
@@ -404,7 +404,21 @@ nav .brand-name small{font-size:0.355em;letter-spacing:0.62em;text-indent:0.62em
           <h3>3. Expedientes y documentación de clientes</h3>
           <p>Una vez aceptado el encargo profesional, tratamos los datos personales y documentales necesarios para la prestación del servicio jurídico: datos identificativos, económicos, familiares, patrimoniales, sanitarios, penales o de cualquier otra naturaleza que resulten relevantes para el caso. Estos datos se incorporan al expediente y, en su caso, son procesados por las herramientas internas del despacho descritas en la <a href="#s4">sección IV</a>.</p>
 
-          <h3>4. Datos de navegación</h3>
+          <h3 id="accidentes">4. Revisión de la oferta de un accidente de tráfico</h3>
+          <p>Si usa la página que revisa la oferta de la aseguradora, nos envía su nombre, teléfono y correo, y fotos o PDF de la
+            oferta y de sus informes médicos, que contienen <strong>datos de salud</strong>. Solo los tratamos para revisar su oferta
+            y hablar con usted, por teléfono o por videollamada, y solo si marca antes la casilla de consentimiento (art. 9.2.a RGPD). Sin esa casilla no se sube nada.</p>
+          <ul>
+            <li>Un programa lee los documentos (Claude, de Anthropic) y otro, sin inteligencia artificial, compara lo leído con el
+              baremo. El resultado es orientativo y no decide nada: lo revisa el abogado que habla con usted.</li>
+            <li>Los documentos y la lectura se guardan en un servidor de Cloudflare con almacenamiento en la Unión Europea hasta que
+              el despacho los guarda en su propio sistema, y entonces se borran de ese servidor. En ningún caso pasan allí más de
+              7 días.</li>
+            <li>Puede retirar el consentimiento cuando quiera escribiendo a abogados@carrizosayalmazor.com. Borraremos los
+              documentos, salvo que ya nos haya encargado el caso, en cuyo caso forman parte del expediente.</li>
+          </ul>
+
+          <h3>5. Datos de navegación</h3>
           <p>Al navegar por la web se generan datos técnicos (dirección IP, tipo de navegador, páginas visitadas) que son tratados con fines estadísticos y de seguridad. Véase la <a href="#s8">sección VIII</a> sobre cookies.</p>
         </section>
 
@@ -415,6 +429,10 @@ nav .brand-name small{font-size:0.355em;letter-spacing:0.62em;text-indent:0.62em
             <tr>
               <td>Atender consultas recibidas a través del formulario o por correo electrónico<span class="art">Web3Forms · IMAP</span></td>
               <td>Consentimiento del interesado (art. 6.1.a RGPD) y aplicación de medidas precontractuales a petición del interesado (art. 6.1.b).</td>
+            </tr>
+            <tr>
+              <td>Revisión de la oferta de un accidente de tráfico y llamada o videollamada<span class="art">Cloudflare · Claude · Anthropic</span></td>
+              <td>Consentimiento explícito del interesado para los datos de salud (art. 9.2.a RGPD) y medidas precontractuales a su petición (art. 6.1.b RGPD). Revocable en cualquier momento.</td>
             </tr>
             <tr>
               <td>Prestación de servicios jurídicos contratados<span class="art">Expediente del cliente</span></td>
@@ -451,7 +469,7 @@ nav .brand-name small{font-size:0.355em;letter-spacing:0.62em;text-indent:0.62em
               <tr>
                 <td class="provider">Anthropic, PBC<small>Claude API · IA generativa</small></td>
                 <td>Clasificación de los correos entrantes del despacho y asistencia interna en su tramitación: extracción de eventos y tareas para la agenda, archivado de la documentación en el gestor de expedientes y apoyo a la facturación. A petición expresa de un letrado, elaboración de borradores que él revisa y firma.</td>
-                <td>Asunto, remitente, fecha y contenido de los correos, y los documentos que se archivan. Sin acceso humano del proveedor por defecto.</td>
+                <td>Asunto, remitente, fecha y contenido de los correos, y los documentos que se archivan. En la revisión de ofertas de accidentes, las fotos y PDF que usted sube, con datos de salud. Según sus condiciones comerciales, no los usa para entrenar sus modelos y solo los conserva el tiempo limitado que esas condiciones fijan. Sin acceso humano del proveedor por defecto.</td>
                 <td class="country">EE. UU. <span class="pill warn">Transferencia internacional</span></td>
               </tr>
               <tr>
@@ -463,14 +481,20 @@ nav .brand-name small{font-size:0.355em;letter-spacing:0.62em;text-indent:0.62em
               <tr>
                 <td class="provider">Google LLC<small>Google Calendar API</small></td>
                 <td>Gestión de citas, vistas y vencimientos del despacho.</td>
-                <td>Nombre del cliente, fecha y hora de la cita, breve referencia al asunto.</td>
+                <td>Nombre del cliente, fecha y hora de la cita, breve referencia al asunto y, en las llamadas de accidentes de tráfico, el teléfono de contacto; si pide videollamada, su correo, al que Google envía la invitación con el enlace de Meet.</td>
                 <td class="country">EE. UU. <span class="pill warn">Transferencia internacional</span></td>
               </tr>
               <tr>
                 <td class="provider">Telegram FZ-LLC<small>Bot interno de notificaciones</small></td>
-                <td>Notificaciones internas al abogado sobre borradores generados y correos pendientes de revisión.</td>
-                <td>Datos del abogado del despacho. <strong>No se transmiten datos identificativos del cliente</strong>; únicamente referencias internas del sistema.</td>
+                <td>Notificaciones internas a los abogados: citas, documentos archivados y aviso de que ha llegado una consulta nueva.</td>
+                <td>En el aviso de consulta nueva, el nombre, el teléfono y el correo de quien escribe y el tema, para poder llamarle. <strong>Nunca datos de salud ni documentos.</strong></td>
                 <td class="country">EAU / Internacional</td>
+              </tr>
+              <tr>
+                <td class="provider">Cloudflare, Inc.<small>Servidor de la revisión de ofertas</small></td>
+                <td>Recepción de los documentos de la revisión de ofertas de accidentes, reserva de la llamada y conservación temporal hasta que el despacho los descarga.</td>
+                <td>Nombre, teléfono, correo, documentos subidos (con datos de salud) y su lectura. Se borran cuando el despacho los guarda en su sistema y, como máximo, a los 7 días.</td>
+                <td class="country">UE (almacenamiento) · EE. UU. <span class="pill warn">Transferencia internacional</span></td>
               </tr>
               <tr>
                 <td class="provider">Web3Forms<small>Procesado de formularios</small></td>
@@ -504,7 +528,7 @@ nav .brand-name small{font-size:0.355em;letter-spacing:0.62em;text-indent:0.62em
 
         <section id="s5">
           <h2><span class="num">V.</span>Transferencias internacionales de datos</h2>
-          <p>Los proveedores marcados como <em>transferencia internacional</em> (Anthropic, Groq, Google y Microsoft) tienen su matriz en los Estados Unidos, aunque la contratación de los servicios de medición se realiza con sus filiales irlandesas. Estas transferencias se amparan en alguno de los mecanismos previstos en el Capítulo V del RGPD:</p>
+          <p>Los proveedores marcados como <em>transferencia internacional</em> (Anthropic, Cloudflare, Groq, Google y Microsoft) tienen su matriz en los Estados Unidos, aunque la contratación de los servicios de medición se realiza con sus filiales irlandesas. Estas transferencias se amparan en alguno de los mecanismos previstos en el Capítulo V del RGPD:</p>
           <ul>
             <li><strong>Marco de Privacidad de Datos UE-EE. UU.</strong> (<em>EU-US Data Privacy Framework</em>) cuando el proveedor está certificado y dicha certificación se encuentra en vigor.</li>
             <li><strong>Cláusulas Contractuales Tipo</strong> aprobadas por la Comisión Europea (Decisión de Ejecución 2021/914), suscritas con cada proveedor.</li>
@@ -517,6 +541,7 @@ nav .brand-name small{font-size:0.355em;letter-spacing:0.62em;text-indent:0.62em
           <h2><span class="num">VI.</span>Plazos de conservación</h2>
           <p>Conservamos los datos durante el tiempo estrictamente necesario para cumplir con la finalidad para la que fueron recogidos y, posteriormente, durante los plazos legales de prescripción aplicables:</p>
           <table class="kv">
+            <tr><td>Documentos de la revisión de ofertas de accidentes en el servidor de Cloudflare</td><td>Hasta que el despacho los guarda en su sistema y, como máximo, 7 días. Después, los del despacho siguen las reglas de esta tabla.</td></tr>
             <tr><td>Datos de consulta sin contratación posterior</td><td>2 años desde el último contacto, salvo solicitud anterior de supresión.</td></tr>
             <tr><td>Expedientes de clientes</td><td>Durante toda la vigencia del encargo y, una vez finalizado, durante los plazos de prescripción de las acciones de responsabilidad profesional (general: <em>10 años</em>; específicos según la naturaleza del asunto).</td></tr>
             <tr><td>Documentación contable y fiscal</td><td>6 años (art. 30 Código de Comercio) y los plazos tributarios aplicables.</td></tr>

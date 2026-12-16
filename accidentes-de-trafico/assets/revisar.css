@@ -1,0 +1,267 @@
+/* /accidentes-de-trafico/revisar-oferta/ (26-nov-2026). Movil primero: 360 px sin scroll horizontal, objetivos de 48 px. */
+.nowrap{white-space:nowrap}
+.rv{max-width:680px;margin:0 auto}
+.rv button,.rv input,.rv summary{font-family:var(--sans)}
+.rv-aviso,.rv-error{background:#fff6f7;border:1px solid #9b1c34;border-left:4px solid #9b1c34;padding:12px 14px;margin:14px 0;font-size:15px;line-height:1.5}
+.rv-error[hidden]{display:none}
+
+/* abogado */
+.rv-abogado{display:flex;gap:14px;align-items:center;padding:14px 16px;margin:0 0 18px;background:var(--bg-2);border:1px solid var(--line)}
+.rv-foto{flex:none;width:72px;height:72px;border-radius:50%;overflow:hidden;background:var(--line);display:flex;align-items:center;justify-content:center}
+.rv-foto img{width:72px;height:72px;object-fit:cover}
+.rv-foto-hueco{font-size:11px;padding:0 4px}
+.rv-abogado-txt{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.rv-abogado-txt small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+
+/* pasos */
+.rv-pasos{display:flex;gap:6px;list-style:none;margin:0 0 22px;padding:0;counter-reset:p}
+.rv-pasos li{flex:1;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--muted);border-top:3px solid var(--line);padding-top:7px;line-height:1.3}
+.rv-pasos li.actual{color:var(--ink);border-color:var(--ink)}
+.rv-pasos li.hecho{color:var(--gold-text);border-color:var(--gold-soft)}
+
+.rv-panel h2{font-size:clamp(25px,6vw,32px);margin:0 0 12px}
+.rv-panel h2:focus{outline:none}
+.rv-panel h3{font-size:22px;margin:24px 0 10px}
+.rv-panel[hidden]{display:none}
+.rv-formatos{font-size:14px;color:var(--muted)}
+.rv-ayuda{font-size:13.5px;color:var(--muted);line-height:1.55;margin:6px 0 0}
+.rv-grande{font-family:var(--serif);font-size:26px;line-height:1.3;color:var(--ink)}
+
+/* botones */
+.rv-boton{display:block;width:100%;min-height:52px;padding:14px 20px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;cursor:pointer}
+.rv-boton:hover{background:var(--ink);color:#fff}
+.rv-boton.rv-principal{background:var(--ink);color:#fff;margin-top:20px}
+.rv-boton.rv-principal:hover{background:#020348}
+.rv-boton:disabled{opacity:.45;cursor:not-allowed}
+.rv-boton.rv-pequeno{display:inline-block;width:auto;min-height:44px;padding:10px 16px;font-size:12px}
+.rv-enlace{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:14.5px;min-height:44px;padding:10px 6px;cursor:pointer}
+.rv-panel>.rv-enlace{display:block;margin:6px auto 0}
+
+/* miniaturas */
+.rv-contador{font-size:14px;color:var(--ink);font-weight:600;margin:14px 0 6px;min-height:20px}
+.rv-miniaturas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rv-mini{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid var(--line);background:#fff}
+.rv-mini.rv-mala{border-color:#9b1c34;background:#fff6f7}
+.rv-mini img,.rv-pdf{flex:none;width:64px;height:64px;object-fit:cover;border:1px solid var(--line)}
+.rv-pdf{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--ink);background:var(--bg-2)}
+.rv-mini-cuerpo{min-width:0;flex:1}
+.rv-mini-ok{font-size:13px;color:#1d6b3a}
+.rv-mini-aviso{font-size:14px;line-height:1.5;margin:4px 0 8px;color:#7a1226}
+.rv-mini-acc{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+
+/* espera */
+.rv-espera{list-style:none;margin:20px 0;padding:0}
+.rv-espera li{display:flex;gap:12px;align-items:center;padding:12px 0;font-size:17px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rv-espera li.activo{color:var(--ink);font-weight:600}
+.rv-espera li.hecho{color:#1d6b3a}
+.rv-punto{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.rv-espera li.activo .rv-punto{border-color:var(--ink);border-top-color:transparent;animation:rv-gira 1s linear infinite}
+.rv-espera li.hecho .rv-punto{background:#1d6b3a;border-color:#1d6b3a}
+@keyframes rv-gira{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.rv-espera li.activo .rv-punto{animation:none;border-top-color:var(--ink)}}
+.rv-espera-nota{font-size:14px;color:var(--muted)}
+
+/* campos */
+.rv-campo{margin:0 0 18px}
+.rv-campo label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink);margin-bottom:7px;line-height:1.4}
+.rv-campo input{width:100%;font-size:16px;color:var(--ink);padding:12px 14px;min-height:48px;border:1px solid #b9b19c;background:#fff;border-radius:0}
+.rv-campo input:focus{outline:2px solid var(--gold);outline-offset:-2px}
+.rv-campo input[aria-invalid=true]{border-color:#9b1c34;background:#fff6f7}
+.rv-opcional{text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)}
+.rv-dudoso input{border-color:#c99a1a;background:#fffaf0}
+.rv-ojo{color:#7a5600}
+.rv-doc{margin:0 0 26px;padding:16px;border:1px solid var(--line);background:var(--bg-2)}
+.rv-doc h3{margin:0 0 14px;font-size:20px}
+.rv-solo{margin:8px 0 0;font-size:14px}
+.rv-solo summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.rv-solo ul{margin:4px 0 0;padding-left:20px;line-height:1.6}
+.rv-repetir{display:flex;gap:12px;align-items:flex-start;padding:12px;margin:0 0 14px;border:1px solid #c99a1a;background:#fffaf0}
+.rv-repetir img{flex:none;width:64px;height:64px;object-fit:cover;border:1px solid var(--line)}
+.rv-repetir p{font-size:14px;margin:4px 0 10px;line-height:1.5}
+
+/* resultado */
+.rv-cifra{padding:18px;margin:6px 0 4px;background:var(--ink);color:#e9e6da}
+.rv-cifra-et{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#dcd8cb}
+.rv-cifra-v{margin:0;font-family:var(--serif);font-size:clamp(26px,7vw,34px);line-height:1.15;color:#fff}
+.rv-lista{list-style:none;margin:0;padding:0}
+.rv-hallazgo{padding:12px 0;border-top:1px solid var(--line)}
+.rv-hallazgo:first-child{border-top:0}
+.rv-h-cab{display:flex;flex-direction:column;gap:2px}
+.rv-rango{font-family:var(--serif);font-size:20px;color:var(--ink)}
+.rv-rango.rv-sin{font-family:var(--sans);font-size:13.5px;color:var(--muted)}
+.rv-cond{font-size:14px;color:#33323a;margin:4px 0 0}
+.rv-hallazgo details summary{font-size:13.5px;cursor:pointer;min-height:36px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.rv-hallazgo details p{font-size:14px;line-height:1.6;margin:4px 0 0}
+.rv-frase{font-style:italic;margin:20px 0 6px;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(201,163,90,.14);font-size:15px}
+.rv-gancho{font-weight:600;color:var(--ink);margin:6px 0 0}
+
+/* llamada */
+.rv-llamada{margin-top:26px;padding:20px 16px;border:1px solid var(--ink);background:#fff}
+.rv-llamada h3{margin:0 0 12px}
+.rv-huecos{border:0;margin:0 0 18px;padding:0}
+.rv-huecos legend{font-size:15px;font-weight:600;color:var(--ink);padding:0;margin-bottom:10px}
+#rv-huecos{display:flex;flex-direction:column;gap:8px}
+.rv-hueco{display:flex;gap:12px;align-items:center;min-height:52px;padding:10px 14px;border:1px solid var(--line);cursor:pointer;background:#fff;font-size:16px}
+.rv-hueco:has(input:checked){border-color:var(--ink);background:#f7f1e1;box-shadow:inset 0 0 0 1px var(--ink)}
+.rv-hueco input{width:22px;height:22px;flex:none;accent-color:var(--ink)}
+.rv-hueco span{text-transform:capitalize}
+.rv-proxima{font-style:normal;font-size:12px;font-weight:600;color:var(--gold-text);text-transform:none}
+.rv-consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.55;margin:4px 0 6px;cursor:pointer}
+.rv-consent input{flex:none;width:24px;height:24px;margin-top:2px;accent-color:var(--ink)}
+.rv-consent input[aria-invalid=true]{outline:2px solid #9b1c34}
+
+/* contacto siempre a la vista */
+.rv-contacto{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:26px 0 0;padding:14px 16px;background:var(--bg-2);border:1px solid var(--line);font-size:15px}
+.rv-contacto a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.rv-contacto a.rv-tel{background:var(--ink);color:#fff}
+.rv-legal{max-width:680px;margin:14px auto 0;font-size:12.5px;color:var(--muted)}
+#rv-turnstile{margin-top:10px}
+
+@media(min-width:700px){
+  .rv-h-cab{flex-direction:row;justify-content:space-between;align-items:baseline;gap:16px}
+  .rv-boton{width:auto;min-width:320px}
+  .rv-llamada{padding:26px 28px}
+}
+@media(max-width:380px){
+  .rv-pasos li{font-size:10px;letter-spacing:.02em}
+  .rv-abogado{padding:12px}
+}
+@media print{.rv-contacto{display:none}}
+
+/* 26-nov: lectura en positivo y en filas; el campo para corregir solo aparece si se pide */
+.rv-exito{color:#1d5e2e;font-weight:600}
+.rv-fila{padding:10px 0;border-bottom:1px solid var(--line)}
+.rv-fila:last-of-type{border-bottom:0}
+.rv-et{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#555;margin:0 0 4px}
+.rv-dato{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.rv-valor{font-size:18px}
+.rv-vacio{color:#888;font-style:italic;font-size:16px}
+.rv-corregido{color:#0a2a6b}
+.rv-mirar{font-size:12px;color:#7a5600;background:#fffaf0;border:1px solid #e5cf8f;padding:1px 6px}
+.rv-corregir{margin-left:auto}
+.rv-editor{margin-top:8px}
+.rv-porque{font-size:15px;line-height:1.55;margin:6px 0 0}
+.rv-repetir{display:block}
+.rv-repetir-fotos{display:flex;flex-wrap:wrap;gap:8px}
+.rv-repetir-fotos img{width:28px;height:28px;object-fit:cover;vertical-align:middle;margin-right:6px}
+
+/* =====================================================================================================================
+   UX v2 (26-nov-2026): primera pantalla corta, fotos que suben solas, llamada durante la espera, banner de cookies compacto.
+   ===================================================================================================================== */
+/* primera pantalla: el boton principal tiene que verse sin desplazar a 360x640 */
+html.rv-pagina .rv-hero{padding:0 0 14px}
+html.rv-pagina .rv-hero .container{padding-top:14px}
+html.rv-pagina .rv-hero h1{font-size:clamp(24px,6.6vw,34px);margin:0 0 8px;line-height:1.14;max-width:none}
+html.rv-pagina .rv-hero .hero-lede{font-size:15px;line-height:1.5;margin:0;max-width:640px}
+html.rv-pagina section.rv-sec{padding:16px 0 40px}
+.rv-lede{font-size:15.5px;line-height:1.55;margin:0 0 12px}
+.rv-vivo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rv-panel h2{font-size:clamp(22px,5.4vw,30px);margin:0 0 8px}
+.rv-pasos{margin:0 0 14px}
+.rv-pasos li{font-size:11px}
+@media(max-width:380px){.rv-pasos li{font-size:11px;letter-spacing:.02em}}
+.rv-boton.rv-principal{margin-top:12px}
+.rv-consent{margin:6px 0 4px;font-size:14px;line-height:1.45}
+.rv-turnstile{margin:4px 0}
+.rv-turnstile:empty{display:none}
+
+/* el abogado asignado: una linea, debajo del boton */
+.rv-abogado{display:flex;gap:12px;align-items:center;padding:10px 12px;margin:14px 0 0;background:var(--bg-2);border:1px solid var(--line)}
+.rv-foto{width:56px;height:56px}
+.rv-foto img{width:56px;height:56px}
+.rv-abogado-txt{font-size:15px;line-height:1.35}
+.rv-abogado-txt small{font-size:12.5px}
+
+/* fotos: estado y barra de subida por foto */
+.rv-mini-estado{display:block;font-size:13px;color:var(--muted)}
+.rv-barra{display:block;height:5px;background:var(--line);margin-top:5px;border-radius:3px;overflow:hidden}
+.rv-barra i{display:block;height:100%;background:var(--ink);transition:width .2s}
+.rv-mini-acc .rv-enlace{min-height:44px}
+.rv-aviso-lectura{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 14px;margin:12px 0 0;border:1px solid #1d6b3a;background:#f2fbf5}
+.rv-aviso-lectura p{margin:0;font-weight:600;color:#1d5e2e}
+.rv-sin-verificar{padding:12px 14px;margin:8px 0;border:1px solid #c99a1a;background:#fffaf0;font-size:14.5px}
+.rv-sin-verificar p{margin:0 0 8px}
+.rv-sin-verificar .rv-boton{margin:0 8px 6px 0}
+.rv-nota{border-color:#c99a1a;border-left-color:#c99a1a;background:#fffaf0;color:#33323a}
+
+/* espera: lista real + llamada */
+.rv-espera li{font-size:16px;padding:9px 0}
+.rv-llamada{margin-top:18px;padding:16px 14px;border:1px solid var(--ink);background:#fff}
+.rv-llamada:empty{display:none}
+.rv-llamada h3{margin:0 0 8px;font-size:21px;line-height:1.25}
+.rv-confirmada .rv-grande{font-size:22px;margin:0 0 8px}
+.rv-form .rv-boton.rv-principal{margin-top:8px}
+
+/* selector de llamada: 3 dias y hasta 5 horas, la mas proxima marcada */
+.rv-huecos{border:0;margin:0 0 14px;padding:0;min-width:0}
+.rv-huecos legend{font-size:14.5px;font-weight:600;color:var(--ink);padding:0;margin-bottom:8px}
+.rv-dias,.rv-horas,.rv-franjas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.rv-dia,.rv-hora,.rv-franjas .rv-hueco{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:6px 14px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;text-align:center}
+.rv-dia{flex:1 1 30%;text-transform:capitalize}
+.rv-hora{flex:1 1 28%}
+.rv-dia input,.rv-hora input,.rv-franjas .rv-hueco input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.rv-dia:has(input:checked),.rv-hora:has(input:checked),.rv-franjas .rv-hueco:has(input:checked){border-color:var(--ink);background:#f7f1e1;box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.rv-dia:has(input:focus-visible),.rv-hora:has(input:focus-visible),.rv-franjas .rv-hueco:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.rv-hora span{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.rv-hora .rv-proxima{font-size:11px;margin-top:1px}
+.rv-franjas .rv-hueco{flex:1 1 40%}
+
+/* correcciones: campos a 16 px (el iPhone no hace zoom) y objetivos de 48 px */
+.rv-editor input{width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);padding:12px 14px;min-height:48px;border:1px solid #b9b19c;background:#fff;border-radius:0}
+.rv-editor input:focus{outline:2px solid var(--gold);outline-offset:-2px}
+.rv-corregir{min-height:44px;min-width:44px}
+.rv-ver-foto{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:2px 8px 2px 2px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--ink);cursor:pointer}
+.rv-ver-foto img{width:40px;height:40px;object-fit:cover}
+.rv-visor{position:fixed;inset:0;z-index:10000;background:rgba(10,10,20,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
+.rv-visor[hidden]{display:none}
+.rv-visor img{max-width:100%;max-height:calc(100vh - 90px);object-fit:contain;background:#fff}
+.rv-cta{margin:12px 0 4px;width:100%}
+
+/* banner de cookies SOLO en esta pagina: barra inferior compacta en vez de cortina a pantalla completa.
+   Los tres botones siguen siendo del mismo tamano y peso (rechazar tan visible como aceptar); tracking.js no se toca. */
+html.rv-pagina{overflow:auto !important}
+html.rv-pagina .cya-cc{inset:auto 0 0 0;background:none;padding:0;align-items:flex-end;pointer-events:none}
+html.rv-pagina .cya-cc.visible{display:block}
+html.rv-pagina .cya-cc-caja{pointer-events:auto;max-width:none;width:100%;max-height:44vh;padding:10px 14px 12px;box-shadow:0 -6px 24px rgba(0,0,0,.28);border-top:3px solid #040465}
+html.rv-pagina .cya-cc-caja h2{font-size:12px;margin:0 0 4px}
+html.rv-pagina .cya-cc-caja p{font-size:12px;line-height:1.4;margin:0 0 8px}
+html.rv-pagina .cya-cc-btns{flex-wrap:nowrap;gap:8px}
+html.rv-pagina .cya-cc-b{flex:1 1 0;min-height:44px;padding:8px 4px;font-size:11px;letter-spacing:.05em}
+html.rv-pagina .cya-cc-panel{margin:0 0 10px}
+html.rv-pagina body.cookie-abierta{padding-bottom:260px}
+
+@media(min-width:700px){
+  html.rv-pagina .rv-hero h1{font-size:clamp(34px,4.4vw,48px)}
+  html.rv-pagina .cya-cc-caja{max-width:760px;margin:0 auto 16px;border:1px solid #040465}
+  html.rv-pagina body.cookie-abierta{padding-bottom:0}
+}
+
+/* movil: lo que sobra sobre el boton principal se va (el telefono sigue en el menu y en la banda de contacto de abajo) */
+@media(max-width:699px){
+  html.rv-pagina .topbar{display:none}
+  html.rv-pagina .rv-hero .container{padding-top:10px}
+  html.rv-pagina .rv-hero h1{font-size:23px;margin:0 0 6px}
+  html.rv-pagina .rv-hero .hero-lede{display:none}
+  html.rv-pagina .rv-hero{padding-bottom:10px}
+  html.rv-pagina section.rv-sec{padding-top:10px}
+  html.rv-pagina .rv[data-paso=inicio] .rv-pasos{display:none}
+  html.rv-pagina .rv-panel[data-panel=inicio] .rv-lede{display:none}
+  html.rv-pagina .rv-panel[data-panel=inicio] h2{font-size:21px;margin:0 0 6px}
+  html.rv-pagina .rv-consent{font-size:13.5px;line-height:1.4}
+  html.rv-pagina .nav-inner{padding-top:12px;padding-bottom:12px}
+  html.rv-pagina .brand-name{font-size:clamp(15px,5.2vw,22px)}
+}
+
+/* el menu es fijo arriba: al cambiar de paso o saltar a la llamada, el titulo no queda debajo de el */
+html.rv-pagina .rv,html.rv-pagina .rv-llamada,html.rv-pagina .rv-confirmada{scroll-margin-top:92px}
+
+/* 16-dic-2026: subir PDF o fotos (principal) y hacer foto (secundario, solo tactil) */
+.rv-subir{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.rv-subir .rv-boton.rv-principal{margin-top:0}
+@media(min-width:720px){.rv-subir{flex-direction:row;flex-wrap:wrap}.rv-subir .rv-boton{width:auto}}
+
+/* 16-dic-2026: telefono o videollamada, y el enlace de Meet en la confirmacion */
+.rv-modos{margin-bottom:6px}
+.rv-meet{margin:10px 0}
+.rv-meet .rv-boton.rv-principal{margin-top:0;text-align:center;text-decoration:none}
+.rv-meet .rv-ayuda{word-break:break-all}

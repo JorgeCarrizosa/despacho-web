@@ -1,0 +1,138 @@
+/* Estilos propios de /accidentes-de-trafico/ (25-nov-2026). Se carga DESPUÉS de base.css (copia de la hoja común
+   de /desahucios/): aquí solo lo que esa hoja no tiene: calculadora, resultado en dos escenarios, saltar al contenido. */
+.saltar{position:absolute;left:-9999px;top:0;z-index:100;background:var(--gold-soft);color:var(--ink);padding:12px 18px;font-weight:600}
+.saltar:focus{left:12px;top:12px}
+main:focus{outline:none}
+
+/* Firma y notas de la sección */
+.firma{font-size:13px;color:var(--muted);margin:0 0 18px}
+.hero-sub-nota{font-size:14px;color:var(--muted);max-width:640px}
+.hero-calc{background:var(--ink);color:#e9e6da;padding:34px 34px 30px;border:1px solid var(--ink-2)}
+.hero-calc h2{color:#fff;font-size:26px;margin:0 0 12px}
+.hero-calc p{color:#dcd8cb;font-size:14.5px}
+.hero-calc ol{margin:0 0 20px;padding-left:20px;font-size:14.5px;line-height:1.65}
+.hero-calc li{margin-bottom:6px}
+.hero-calc .btn-primary{background:var(--gold-soft);color:var(--ink);border-color:var(--gold-soft)}
+.hero-calc .btn-primary:hover{background:transparent;color:var(--gold-soft)}
+
+/* Calculadora */
+.calc-wrap{max-width:900px;margin:0 auto}
+.calc-form{background:var(--bg-2);border:1px solid var(--line);padding:34px 34px 26px}
+.calc-form fieldset.bloque-f{border:0;border-top:1px solid var(--line);margin:0;padding:24px 0 6px}
+.calc-form fieldset.bloque-f:first-of-type{border-top:0;padding-top:0}
+.calc-form legend{font-family:var(--serif);color:var(--ink);font-size:23px;padding:0 0 12px;float:left;width:100%}
+.calc-form legend+*{clear:both}
+.calc-form .fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 22px}
+.calc-form .campo{margin:0 0 20px}
+.calc-form .campo>label,.calc-form .campo>.lbl{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink);margin-bottom:8px;line-height:1.45}
+.calc-form input[type=text],.calc-form input[type=number],.calc-form input[type=date],.calc-form select{width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);padding:13px 14px;min-height:48px;border:1px solid #b9b19c;background:#fff;border-radius:0}
+.calc-form input[aria-invalid=true]{border-color:#9b1c34;background:#fff6f7}
+.calc-form input:focus,.calc-form select:focus{outline:2px solid var(--gold);outline-offset:-2px}
+.calc-form .ayuda{font-size:12.5px;color:var(--muted);line-height:1.55;margin:7px 0 0}
+.calc-form .marca{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;font-size:15px;line-height:1.5;cursor:pointer}
+.calc-form .marca input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.calc-form .sub-bloque{border-left:3px solid var(--gold-soft);padding:6px 0 0 20px;margin:4px 0 22px}
+.calc-form .sub-bloque[hidden]{display:none}
+.calc-form .secuelas-lista{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+.calc-form .secuela-fila{display:flex;gap:10px;align-items:center}
+.calc-form .secuela-fila input{max-width:160px}
+.calc-form .btn-mini{font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:11px 16px;min-height:44px;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-form .btn-mini:hover{background:var(--ink);color:#fff}
+.calc-form .acciones{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:22px 0 4px}
+.calc-form .calc-go{font-family:var(--sans);background:var(--ink);color:#fff;border:1px solid var(--ink);padding:18px 30px;min-height:54px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.calc-form .calc-go:hover{background:#020348}
+.calc-form .calc-limpiar{background:none;border:0;text-decoration:underline;text-underline-offset:3px;font-size:14px;color:var(--ink);padding:12px 4px;min-height:44px}
+.calc-limites{margin:0 0 28px}
+.calc-limites ul{margin:8px 0 0;padding-left:20px;font-size:14.5px;line-height:1.65}
+.calc-limites li{margin-bottom:4px}
+
+/* Resultado */
+#resultado{margin-top:34px;scroll-margin-top:150px}
+#resultado:focus{outline:none}
+.resultado{border:1px solid var(--ink);background:#fff;padding:34px 34px 28px}
+.resultado h2,.resultado h3{margin:0}
+.resultado h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.resultado .res-cabecera{font-size:13px;color:var(--muted);margin:0 0 22px}
+.dos-esc{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 26px}
+.esc{background:var(--bg-2);padding:24px 24px 22px}
+.esc.con{background:#f7f1e1}
+.esc .res-label{margin-bottom:10px}
+.esc .res-valor{font-size:clamp(28px,3.2vw,38px);line-height:1.12}
+.esc .res-sub{font-size:13px;line-height:1.55}
+.resultado details.bloque-d{border-top:1px solid var(--line);padding:2px 0}
+.resultado details.bloque-d>summary{list-style:none;cursor:pointer;font-family:var(--serif);font-size:21px;color:var(--ink);padding:16px 36px 16px 0;position:relative;min-height:44px}
+.resultado details.bloque-d>summary::-webkit-details-marker{display:none}
+.resultado details.bloque-d>summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+.resultado details.bloque-d[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+.resultado details.bloque-d>.cuerpo{padding:0 0 18px}
+.desg{list-style:none;margin:0;padding:0}
+.desg>li{padding:14px 0;border-top:1px solid var(--line)}
+.desg>li:first-child{border-top:0}
+.desg .cab{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.desg .nom{font-size:15.5px;color:var(--ink);font-weight:600;line-height:1.4}
+.desg .imp{font-family:var(--serif);font-size:20px;color:var(--ink);white-space:nowrap}
+.desg .ref{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.desg details{margin-top:6px}
+.desg details summary{font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.desg details p{font-size:13.5px;line-height:1.65;margin:8px 0 0;color:#33323a}
+.desg .total{border-top:2px solid var(--ink);padding-top:16px;margin-top:6px}
+.desg .total .nom,.desg .total .imp{font-size:20px}
+.tramos{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 0}
+.tramos th,.tramos td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+.tramos td.n,.tramos th.n{text-align:right;white-space:nowrap}
+.res-lista{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.65}
+.res-lista li{margin-bottom:6px}
+.res-avisos{background:rgba(201,163,90,.16);border-left:3px solid var(--gold);padding:14px 18px;margin:18px 0 0}
+.res-avisos ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
+.res-avisos li{margin-bottom:6px}
+.res-error{background:#fff6f7;border:1px solid #9b1c34;border-left:4px solid #9b1c34;padding:18px 22px}
+.res-error h2{color:#9b1c34;font-size:22px}
+.res-error ul{margin:8px 0 0;padding-left:20px}
+.cmp{padding:18px 20px;background:var(--bg-2);border:1px solid var(--line);margin:0 0 14px}
+.cmp p{font-size:14px;line-height:1.65;margin:0 0 8px}
+.cmp p:last-child{margin:0}
+.post-res{margin-top:24px;padding:24px 26px;background:var(--ink);color:#e9e6da}
+.post-res h3{color:#fff;font-size:24px;margin:0 0 8px}
+.post-res p{color:#dcd8cb;font-size:14.5px;margin:0 0 14px}
+.post-res .btn-primary{background:var(--gold-soft);color:var(--ink);border-color:var(--gold-soft)}
+.post-res .btn-primary:hover{background:transparent;color:var(--gold-soft)}
+.nocalc-res{font-size:13px;color:var(--muted);margin:18px 0 0}
+
+/* Tablas del baremo */
+.tabla-baremo{font-size:14px}
+.tabla-baremo td.n,.tabla-baremo th.n{text-align:right;white-space:nowrap}
+.nota-pie{font-size:12.5px;color:var(--muted);margin:-6px 0 22px}
+
+@media(max-width:760px){
+  .calc-form{padding:24px 18px 18px}
+  .resultado{padding:24px 16px 20px}
+  .dos-esc{grid-template-columns:1fr}
+  .esc{padding:20px 18px}
+  .desg .cab{flex-direction:column;gap:2px}
+  .calc-form .secuela-fila input{max-width:none;flex:1}
+  .calc-form .acciones{flex-direction:column;align-items:stretch}
+  .calc-form .calc-go{width:100%}
+  .hero-calc{padding:26px 20px 22px}
+  .tramos{font-size:12.5px}
+  .tramos th,.tramos td{padding:8px 6px}
+}
+@media print{
+  .topbar,nav.main,.wa-fab,.calc-form,footer,.post-res,.proto-barra,.res-imprimir{display:none !important}
+  .resultado{border:0;padding:0}
+  .res-pie-impreso{display:block !important}
+}
+.res-imprimir{margin:14px 0 4px}
+.res-imprimir .btn-sec{cursor:pointer;font:inherit;padding:10px 16px;border:1px solid var(--line,#d9d5c7);background:#fff;border-radius:4px}
+.res-pie-impreso{display:none;font-size:13px;color:#555;margin-top:12px}
+
+.hero-main{display:flex;flex-direction:column}
+.hero-main .hero-cta-row{margin-bottom:18px}
+@media(max-width:680px){.hero-main .hero-cta-row{order:1}.hero-main .hero-lede{order:2}.hero-main .hero-sub-nota,.hero-main .revisado{order:3}.hero-main .eyebrow{align-self:flex-start}}
+
+/* Reserva de la videollamada tras enviar el formulario */
+.reserva{margin-top:18px;padding:18px 20px;border:1px solid var(--line,#d9d5c7);background:#fbfaf5}
+.reserva[hidden]{display:none}
+.reserva h3{font-size:20px;margin:0 0 10px}
+.reserva iframe{display:block;width:100%;min-height:560px;border:0}
+.res-anterior .post-res{margin-top:16px}
+.res-anterior button.btn-primary{cursor:pointer;font:inherit}
