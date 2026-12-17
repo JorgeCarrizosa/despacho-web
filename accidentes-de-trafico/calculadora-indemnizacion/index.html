@@ -390,6 +390,7 @@ nav .brand-name small{font-size:0.355em;letter-spacing:0.62em;text-indent:0.62em
       <div class="contact-detail"><div class="lbl">Correo</div><div class="val"><a href="mailto:abogados@carrizosayalmazor.com?subject=Accidente%20de%20tr%C3%A1fico">abogados@carrizosayalmazor.com</a></div></div>
       <div class="contact-detail"><div class="lbl">Despacho</div><div class="val">Calle Pau Claris 171, Entresuelo 2ª<small>08037 Barcelona · Eixample</small></div></div>
     </div>
+    <script>window.CYA_CITA={"api": "https://despacho-accidentes.mechdojo-web.workers.dev", "turnstile": "0x4AAAAAAGa5XuasEB7_dhN4", "consentVersion": "formulario-2026-12-16", "ca": false};</script>
     <form class="form-card" id="contacto-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <input type="hidden" name="access_key" value="95543e2d-0168-42c0-a329-c55425ffb9b0">
       <input type="checkbox" name="botcheck" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -397,7 +398,7 @@ nav .brand-name small{font-size:0.355em;letter-spacing:0.62em;text-indent:0.62em
       <input type="hidden" name="subject" value="Nueva consulta desde la web — Accidentes de tráfico">
       <input type="hidden" name="materia" value="accidentes">
       <h3>Pida su consulta gratuita</h3>
-      <p class="intro">Basta su nombre y un teléfono o un correo. Lo demás nos ayuda a preparar la consulta.</p>
+      <p class="intro">Basta su nombre y cómo contactarle. Lo demás nos ayuda a preparar la consulta.</p>
       <fieldset class="chips" id="fs-perfil"><legend>Usted es…</legend>
         <label class="chip"><input type="radio" name="perfil" value="conductor"><span>Conductor</span></label>
         <label class="chip"><input type="radio" name="perfil" value="ocupante"><span>Ocupante</span></label>
@@ -430,11 +431,27 @@ nav .brand-name small{font-size:0.355em;letter-spacing:0.62em;text-indent:0.62em
         <input type="hidden" id="cf-acc-oferta" name="acc_oferta" value="">
         <input type="hidden" id="cf-acc-dif" name="acc_diferencia" value="">
         <input type="hidden" id="cf-acc-plazo" name="acc_aviso_plazo" value="">
+      <fieldset class="cita" id="cf-cita"><legend>¿Cómo seguimos?</legend>
+        <div class="chips cita-opciones">
+          <label class="chip"><input type="radio" name="cita_modo" value="elegir" checked><span>Elegir ahora día y hora</span></label>
+          <label class="chip"><input type="radio" name="cita_modo" value="escribir"><span>Prefiero que me escriban con una propuesta</span></label>
+        </div>
+        <div class="cita-panel" id="cf-cita-panel">
+          <p class="cita-abogado" id="cf-cita-abogado" aria-live="polite">En cuanto empiece a rellenar el formulario, le enseñamos aquí las horas libres.</p>
+          <div class="chips cita-forma" role="radiogroup" aria-label="Cómo prefiere hablar">
+            <label class="chip"><input type="radio" name="cita_forma" value="video" checked><span>Por videollamada</span></label>
+            <label class="chip"><input type="radio" name="cita_forma" value="telefono"><span>Por teléfono</span></label>
+          </div>
+          <div class="cita-horas" id="cf-cita-horas"></div>
+          <div class="cita-turnstile" id="cf-cita-turnstile"></div>
+          <p class="cita-nota" id="cf-cita-nota">Son unos 20 minutos y es gratuita. Con videollamada le enviamos el enlace de Google Meet a su correo.</p>
+        </div>
+      </fieldset>
       <label class="checkbox-row" id="lbl-salud"><input type="checkbox" id="cf-salud" name="consentimiento_salud" value="si"><span>Consiento expresamente que el despacho trate los datos de salud que incluyo (lesiones, días de baja, secuelas) para estudiar mi consulta.</span></label>
       <label class="checkbox-row" id="lbl-privacidad"><input type="checkbox" id="privacidad" name="privacidad" required><span>Acepto la <a href="/privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a> y el tratamiento de mis datos para gestionar mi consulta.</span></label>
       <button type="submit" class="form-submit">Enviar y pedir la consulta gratuita</button>
       <p class="form-note">Tratamos sus datos bajo secreto profesional · RGPD</p>
-      <p class="msg ok" role="status">Recibido. Le contestaremos en horario de despacho para concertar la primera consulta, que es gratuita y se hace por videollamada. Si tiene a mano los informes médicos y la comunicación de la aseguradora, ganaremos tiempo.</p>
+      <p class="msg ok" role="status">Recibido. Le contestaremos en horario de despacho, por correo o por teléfono, con una propuesta de día y hora para la primera consulta, que es gratuita.</p>
       
       <p class="msg err" role="alert">No se ha podido enviar. Llámenos al 93 457 21 23 o escriba a abogados@carrizosayalmazor.com.</p>
     </form>

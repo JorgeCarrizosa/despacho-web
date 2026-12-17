@@ -136,3 +136,18 @@ main:focus{outline:none}
 .reserva iframe{display:block;width:100%;min-height:560px;border:0}
 .res-anterior .post-res{margin-top:16px}
 .res-anterior button.btn-primary{cursor:pointer;font:inherit}
+
+/* 16-dic-2026: cita en el formulario de contacto */
+.cita{border:0;margin:18px 0 8px;padding:0}
+.cita legend{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--noche,#03045e);margin-bottom:8px}
+.cita-panel{margin-top:10px;padding:14px;border:1px solid rgba(3,4,94,.15);background:#fbf8f1}
+.cita-panel[hidden]{display:none}
+.cita-abogado{margin:0 0 10px;font-size:15px}
+.cita-forma{margin-bottom:10px}
+.cita-dias,.cita-horas-lista{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.cita-dias .chip span,.cita-horas-lista .chip span{min-width:64px;text-align:center;text-transform:capitalize}
+.cita-mas{background:none;border:0;padding:4px 0;color:var(--noche,#03045e);text-decoration:underline;cursor:pointer;font-size:14px}
+.cita-nota{margin:8px 0 0;font-size:13px;color:#555}
+.cita-turnstile{margin:6px 0}
+.cita-confirmada{padding:18px;border:1px solid #2e7d32;background:#f1f8f1}
+.cita-confirmada .cita-ok{font-size:17px;font-weight:600;margin:0 0 8px}

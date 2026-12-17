@@ -106,6 +106,207 @@
     window.CYA_ACC_SYNC = sincronizarCalculo;
     var adjCaja = $('#cf-adjuntar', form);
     if (adjCaja) adjCaja.addEventListener('change', sincronizarCalculo);
+    /* ---------- CITA EN EL FORMULARIO (16-dic-2026) ----------
+       «Elegir ahora día y hora»: el Worker asigna abogado (50/50), da sus horas libres y reserva (mismo Worker que «Revisar su
+       oferta»). «Prefiero que me escriban»: el envío de siempre (correo al despacho), y el servicio prepara una propuesta.
+       Si el Worker falla, se envía por la vía de siempre: nadie se queda sin pedir su consulta. */
+    var CC = window.CYA_CITA || null;
+    var C = {iniciado: false, caso: null, clave: null, abogado: null, huecos: [], hueco: null, verMas: false, fallo: false, token: '', widget: null};
+    var MESES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    var MESES_CA = ['de gener', 'de febrer', 'de març', 'd’abril', 'de maig', 'de juny', 'de juliol', 'd’agost', 'de setembre', 'd’octubre', 'de novembre', 'de desembre'];
+    var DIAS_ES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    var DIAS_CA = ['diumenge', 'dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte'];
+    function citaElegida() { var r = form.querySelector('input[name="cita_modo"]:checked'); return !!CC && (!r || r.value === 'elegir'); }
+    function formaCita() { var r = form.querySelector('input[name="cita_forma"]:checked'); return r ? r.value : 'video'; }
+    function partes(iso) {
+      var d = new Date(iso);
+      var f = new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Madrid', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', weekday: 'short', hourCycle: 'h23'}).formatToParts(d);
+      var o = {}; f.forEach(function (p) { o[p.type] = p.value; });
+      var dow = new Date(Date.UTC(+o.year, +o.month - 1, +o.day)).getUTCDay();
+      return {dia: o.year + '-' + o.month + '-' + o.day, hora: o.hour + ':' + o.minute, d: +o.day, m: +o.month - 1, dow: dow};
+    }
+    function diaLargo(iso) { var p = partes(iso); return t(DIAS_ES[p.dow] + ' ' + p.d + ' de ' + MESES_ES[p.m], DIAS_CA[p.dow] + ' ' + p.d + ' ' + MESES_CA[p.m]); }
+    function diaCorto(iso) { var p = partes(iso); return t(DIAS_ES[p.dow].slice(0, 3), DIAS_CA[p.dow].slice(0, 3)) + ' ' + p.d; }
+    function api(ruta, cuerpo) {
+      return fetch(CC.api + ruta, cuerpo ? {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(cuerpo)} : {})
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { d = d || {}; d.http = r.status; throw d; } return d; }); });
+    }
+    function pintarAbogado(txt) { var e = $('#cf-cita-abogado', form); if (e) e.textContent = txt; }
+    function pintarHoras() {
+      var cont = $('#cf-cita-horas', form); if (!cont) return;
+      cont.innerHTML = '';
+      if (!C.huecos.length) return;
+      var dias = [], mapa = {};
+      C.huecos.forEach(function (h) { var k = partes(h.inicio).dia; if (!mapa[k]) { mapa[k] = []; dias.push(k); } mapa[k].push(h); });
+      var ver = C.verMas ? dias.slice(0, 8) : dias.slice(0, 3);
+      var diaSel = C.hueco ? partes(C.hueco).dia : ver[0];
+      if (ver.indexOf(diaSel) < 0) diaSel = ver[0];
+      var g1 = document.createElement('div'); g1.className = 'cita-dias'; g1.setAttribute('role', 'radiogroup'); g1.setAttribute('aria-label', t('Día', 'Dia'));
+      ver.forEach(function (k, i) {
+        var l = document.createElement('label'); l.className = 'chip';
+        l.innerHTML = '<input type="radio" name="cita_dia" value="' + k + '"><span></span>';
+        l.querySelector('span').textContent = diaCorto(mapa[k][0].inicio);
+        var inp = l.querySelector('input'); inp.checked = k === diaSel;
+        inp.addEventListener('change', function () { C.hueco = mapa[k][0].inicio; pintarHoras(); });
+        g1.appendChild(l);
+      });
+      var g2 = document.createElement('div'); g2.className = 'cita-horas-lista'; g2.setAttribute('role', 'radiogroup'); g2.setAttribute('aria-label', t('Hora', 'Hora'));
+      (mapa[diaSel] || []).slice(0, C.verMas ? 40 : 6).forEach(function (h) {
+        var l = document.createElement('label'); l.className = 'chip';
+        l.innerHTML = '<input type="radio" name="cita_hora"><span></span>';
+        l.querySelector('span').textContent = partes(h.inicio).hora;
+        var inp = l.querySelector('input'); inp.value = h.inicio; inp.checked = h.inicio === C.hueco;
+        inp.addEventListener('change', function () { C.hueco = h.inicio; });
+        g2.appendChild(l);
+      });
+      if (!C.hueco || partes(C.hueco).dia !== diaSel) { C.hueco = (mapa[diaSel] || [])[0] ? mapa[diaSel][0].inicio : null; var p0 = g2.querySelector('input'); if (p0) p0.checked = true; }
+      cont.appendChild(g1); cont.appendChild(g2);
+      var hayMas = !C.verMas && (dias.length > 3 || dias.some(function (k) { return mapa[k].length > 6; }));
+      if (hayMas) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'cita-mas'; b.textContent = t('Ver más horas', 'Veure més hores');
+        b.addEventListener('click', function () { C.verMas = true; pintarHoras(); });
+        cont.appendChild(b);
+      }
+    }
+    function citaNoDisponible(txt) {
+      C.fallo = true;
+      pintarAbogado(txt);
+      var esc = form.querySelector('input[name="cita_modo"][value="escribir"]'); if (esc) esc.checked = true;
+      actualizarCita();
+    }
+    function cargarTurnstile() {
+      if (!CC || !CC.turnstile || C.widget !== null) return;
+      C.widget = false;
+      window.cyaTurnstileListo = function () {
+        try {
+          C.widget = window.turnstile.render('#cf-cita-turnstile', {sitekey: CC.turnstile, size: 'flexible', language: t('es', 'ca'),
+            callback: function (tok) { C.token = tok; }, 'expired-callback': function () { C.token = ''; }, 'error-callback': function () { C.token = ''; }});
+        } catch (e) { C.widget = false; }
+      };
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=cyaTurnstileListo';
+      s.async = true; document.head.appendChild(s);
+    }
+    function iniciarCita() {
+      if (C.iniciado || !CC) return;
+      C.iniciado = true;
+      pintarAbogado(t('Buscando las horas libres…', 'Buscant les hores lliures…'));
+      cargarTurnstile();
+      api('/api/abogado').then(function (d) {
+        C.caso = d.caso; C.clave = d.clave; C.abogado = {id: d.id, nombre: d.nombre};
+        pintarAbogado(t('Le atenderá ' + d.nombre + ', abogado del despacho. Elija el día y la hora:', 'L’atendrà ' + d.nombre + ', advocat del despatx. Triï el dia i l’hora:').replace('Marisa Almazor, abogado', 'Marisa Almazor, abogada').replace('Marisa Almazor, advocat', 'Marisa Almazor, advocada'));
+        return api('/api/huecos?abogado=' + encodeURIComponent(d.id) + '&caso=' + encodeURIComponent(d.caso) + '&clave=' + encodeURIComponent(d.clave));
+      }).then(function (d) {
+        C.huecos = (d && d.huecos) || [];
+        if (!C.huecos.length) { citaNoDisponible(t('Ahora no vemos horas libres en las próximas dos semanas: envíe la consulta y le escribimos con una propuesta.', 'Ara no veiem hores lliures les properes dues setmanes: enviï la consulta i li escrivim amb una proposta.')); return; }
+        C.hueco = C.huecos[0].inicio;
+        pintarHoras();
+        evento('cita_horas_mostradas', {materia: 'accidentes', n: C.huecos.length});
+      }).catch(function () {
+        citaNoDisponible(t('Ahora no podemos enseñarle las horas libres: envíe la consulta y le escribimos con una propuesta.', 'Ara no podem mostrar-li les hores lliures: enviï la consulta i li escrivim amb una proposta.'));
+      });
+    }
+    function actualizarCita() {
+      var elegir = citaElegida() && !C.fallo;
+      var panel = $('#cf-cita-panel', form); if (panel) panel.hidden = !elegir;
+      var lblCorreo = form.querySelector('label[for="cf-email"]');
+      if (lblCorreo) lblCorreo.textContent = (elegir && formaCita() === 'video') ? t('Correo (le enviamos ahí el enlace)', 'Correu (li enviem l’enllaç aquí)') : t('Correo', 'Correu');
+      btn.textContent = elegir ? t('Reservar la consulta gratuita', 'Reservar la consulta gratuïta') : t('Enviar y pedir la consulta gratuita', 'Enviar i demanar la consulta gratuïta');
+      if (elegir && C.tocado) iniciarCita();
+    }
+    if (CC) {
+      $$('input[name="cita_modo"], input[name="cita_forma"]', form).forEach(function (r) { r.addEventListener('change', actualizarCita); });
+      form.addEventListener('focusin', function () { C.tocado = true; if (citaElegida()) iniciarCita(); });
+      actualizarCita();
+    } else {
+      var fs = $('#cf-cita', form); if (fs) fs.hidden = true;
+    }
+    function textoConsulta() {
+      var trozos = [];
+      var perfil = form.querySelector('input[name="perfil"]:checked'), sit = form.querySelector('input[name="situacion"]:checked');
+      if (perfil) trozos.push(t('Es: ', 'És: ') + perfil.parentNode.textContent.trim());
+      if (sit) trozos.push(t('Situación: ', 'Situació: ') + sit.parentNode.textContent.trim());
+      var cons = $('#cf-consulta', form); if (cons && cons.value.trim()) trozos.push(cons.value.trim());
+      var adj = $('#cf-adjuntar', form); if (adj && adj.checked && window.CYA_ACC_RESUMEN) trozos.push(t('Cálculo de la web: ', 'Càlcul de la web: ') + window.CYA_ACC_RESUMEN);
+      return trozos.join('\n');
+    }
+    function confirmarCita(d, forma, nombre, tel) {
+      var cuando = diaLargo(d.hueco ? d.hueco.inicio : C.hueco) + t(' a las ', ' a les ') + partes(d.hueco ? d.hueco.inicio : C.hueco).hora;
+      var abog = d.abogado || (C.abogado && C.abogado.nombre) || t('un abogado del despacho', 'un advocat del despatx');
+      var txt = forma === 'video'
+        ? t('✓ Videollamada con ' + abog + ' el ' + cuando + '. Le enviamos la invitación con el enlace de Google Meet a su correo en unos minutos.',
+            '✓ Videotrucada amb ' + abog + ' el ' + cuando + '. Li enviem la invitació amb l’enllaç de Google Meet al seu correu d’aquí a uns minuts.')
+        : t('✓ ' + abog + ' le llamará al ' + tel + ' el ' + cuando + '.', '✓ ' + abog + ' el trucarà al ' + tel + ' el ' + cuando + '.');
+      var caja = document.createElement('div'); caja.className = 'cita-confirmada'; caja.setAttribute('role', 'status'); caja.tabIndex = -1;
+      var p1 = document.createElement('p'); p1.className = 'cita-ok'; p1.textContent = txt;
+      var p2 = document.createElement('p'); p2.textContent = t('Si necesita cambiar la hora, llámenos o escríbanos por WhatsApp.', 'Si ha de canviar l’hora, truqui’ns o escrigui’ns per WhatsApp.');
+      caja.appendChild(p1); caja.appendChild(p2);
+      form.innerHTML = ''; form.appendChild(caja);
+      try { caja.focus(); caja.scrollIntoView({behavior: 'smooth', block: 'center'}); } catch (e) {}
+    }
+    /* Marca junto a cada campo lo que falta para reservar; devuelve el primer campo con error o null. */
+    function validarCita() {
+      var nombre = $('#cf-nombre', form).value.trim(), tel = $('#cf-telefono', form).value.trim(), correo = $('#cf-email', form).value.trim();
+      var forma = formaCita(), errs = [];
+      ['#cf-nombre', '#cf-telefono', '#cf-email', '#cf-cita-horas'].forEach(function (q) { var a = $(q, form); if (a) limpiarError(a); });
+      if (!nombre) errs.push([$('#cf-nombre', form), t('Escriba su nombre.', 'Escrigui el seu nom.')]);
+      if (tel.replace(/\D/g, '').length < 9) errs.push([$('#cf-telefono', form), t('Para la cita necesitamos un teléfono.', 'Per a la cita necessitem un telèfon.')]);
+      if (forma === 'video' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) errs.push([$('#cf-email', form), t('Para la videollamada necesitamos su correo: ahí le enviamos el enlace.', 'Per a la videotrucada necessitem el seu correu: hi enviem l’enllaç.')]);
+      if (!C.hueco) errs.push([$('#cf-cita-horas', form), t('Elija un día y una hora.', 'Triï un dia i una hora.')]);
+      errs.forEach(function (e) { errorEn(e[0], e[1], null); });
+      return errs.length ? errs[0][0] : null;
+    }
+    /* Devuelve 'ok' si la cita se ha reservado, 'errores' si falta algo y 'correo' si hay que seguir por la vía de siempre. */
+    function enviarCita() {
+      var nombre = $('#cf-nombre', form).value.trim(), tel = $('#cf-telefono', form).value.trim(), correo = $('#cf-email', form).value.trim();
+      var forma = formaCita();
+      var malo = validarCita();
+      if (malo) { if (malo.focus) malo.focus(); return Promise.resolve('errores'); }
+      var base = {caso: C.caso, clave: C.clave};
+      var esperarToken = function () {
+        return new Promise(function (res) {
+          var n = 0;
+          (function mirar() { if (C.token || forma !== 'video' || n++ > 30) return res(); setTimeout(mirar, 200); })();
+        });
+      };
+      var cons = {aceptado: true, version: CC.consentVersion + ($('#cf-salud', form).checked ? '-salud' : '')};
+      return esperarToken().then(function () { return api('/api/consentimiento', {caso: C.caso, clave: C.clave, aceptado: true, version: cons.version, turnstile: C.token || undefined}); })
+        .then(function (r) {
+          if (forma === 'video' && r && r.verificado === false) {
+            throw {codigo: 'turnstile', mensaje: t('No hemos podido comprobar su conexión, y sin eso no podemos enviar el enlace de la videollamada. Elija «Por teléfono» o envíe la consulta y le escribimos.', 'No hem pogut comprovar la seva connexió, i sense això no podem enviar l’enllaç de la videotrucada. Triï «Per telèfon» o enviï la consulta i li escrivim.')};
+          }
+          return api('/api/caso', {caso: base.caso, clave: base.clave, contacto: {nombre: nombre, telefono: tel, correo: correo, modo: forma}, hueco: {inicio: C.hueco},
+            consentimiento: cons, origen: 'formulario', consulta: textoConsulta(), fecha_accidente: ($('#cf-fecha', form).value || '')});
+        })
+        .then(function (d) {
+          if (window.cyaConversion) window.cyaConversion('formulario');
+          evento('cita_reservada', {materia: 'accidentes', forma: forma});
+          confirmarCita(d, forma, nombre, tel);
+          return 'ok';
+        })
+        .catch(function (e) {
+          if (e && e.error === 'hueco_ocupado') {
+            C.huecos = e.alternativas || []; C.hueco = C.huecos.length ? C.huecos[0].inicio : null; C.verMas = false; pintarHoras();
+            errorEn($('#cf-cita-horas', form), t('Esa hora acaba de ocuparse. Le marcamos la siguiente libre: compruébela y pulse de nuevo.', 'Aquesta hora s’acaba d’ocupar. Li marquem la següent lliure: comprovi-la i premi de nou.'), null);
+            return 'errores';
+          }
+          if (e && (e.codigo === 'turnstile' || e.error === 'datos_invalidos')) {
+            errorEn($('#cf-cita-horas', form), e.mensaje || t('Revise los datos.', 'Revisi les dades.'), null);
+            return 'errores';
+          }
+          if (e && e.error === 'caso_cerrado') { confirmarCita({}, forma, nombre, tel); return 'ok'; }   // ya estaba hecha
+          evento('cita_fallo', {materia: 'accidentes', codigo: String((e && (e.error || e.http)) || 'red').slice(0, 30)});
+          // ¿se guardo la reserva antes de cortarse? Si es asi, no se manda ademas el correo (duplicaria la consulta)
+          return api('/api/estado?caso=' + encodeURIComponent(C.caso) + '&clave=' + encodeURIComponent(C.clave))
+            .then(function (d) {
+              if (d && d.contacto && d.hueco) { confirmarCita({hueco: d.hueco}, forma, nombre, tel); return 'ok'; }
+              return 'correo';
+            }, function (e2) {
+              if (e2 && e2.error === 'caso_cerrado') { confirmarCita({}, forma, nombre, tel); return 'ok'; }
+              return 'correo';   // el Worker no responde: se envía por la vía de siempre
+            });
+        });
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       ok.classList.remove('show'); err.classList.remove('show');
@@ -123,7 +324,17 @@
         errorEn(priv.closest('label'), t('Hace falta aceptar la Política de Privacidad.', 'Cal acceptar la Política de privacitat.'), null);
         primerError = primerError || priv;
       }
+      var conCita = citaElegida() && !C.fallo && C.caso && !form.dataset.porCorreo;
+      if (conCita) { var malCita = validarCita(); primerError = malCita || primerError; }   // todo lo que falta, de una vez
       if (primerError) { primerError.focus(); return; }
+      if (conCita) {
+        btn.disabled = true; var tx0 = btn.textContent; btn.textContent = t('Reservando…', 'Reservant…');
+        enviarCita().then(function (res) {
+          btn.disabled = false; btn.textContent = tx0;
+          if (res === 'correo') { form.dataset.porCorreo = '1'; C.fallo = true; form.requestSubmit ? form.requestSubmit() : btn.click(); }
+        });
+        return;
+      }
       // resumen y datos legibles por máquina del cálculo, solo si la persona marca la casilla
       if (cam) cam.value = (adj && adj.checked && window.CYA_ACC_RESUMEN) ? window.CYA_ACC_RESUMEN : '';
       sincronizarCalculo();
